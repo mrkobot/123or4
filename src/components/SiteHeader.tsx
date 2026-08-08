@@ -17,12 +17,15 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-20 w-full bg-page-tint/95 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8 sm:py-6">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="text-xl font-extrabold text-foreground sm:text-2xl">123or4.</span>
-          <span className="hidden text-sm text-text-secondary sm:inline">
-            <span className="font-tc">鳳凰城</span> · Phoenix
-          </span>
-        </Link>
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Link href="/" className="flex items-baseline gap-2">
+            <span className="text-xl font-extrabold text-foreground sm:text-2xl">123or4</span>
+            <span className={`text-sm font-bold text-text-secondary ${lang === "zh" ? "font-tc" : ""}`}>
+              {lang === "zh" ? "鳳凰城" : "Phoenix"}
+            </span>
+          </Link>
+          <LanguageToggle current={lang} />
+        </div>
 
         <nav className="hidden items-center gap-6 md:flex">
           <Link href="/listings" className="text-sm font-bold text-foreground">
@@ -42,7 +45,6 @@ export function SiteHeader({
               <Bi en="Sign in" zh="登入" />
             </Link>
           )}
-          <LanguageToggle current={lang} />
           <Link
             href="/post"
             className="rounded-full bg-coral px-5 py-2.5 text-sm font-bold text-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
@@ -52,7 +54,6 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
-          <LanguageToggle current={lang} />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
