@@ -1,1 +1,36 @@
 @AGENTS.md
+
+# 123or4: the venture library
+
+123or4 is being rebuilt from a Phoenix restaurant platform into a venture library where proven Executive MBAs, PhDs, Ground holders and investors find each other through projects. The full brief is `build-scope.md`. Read it before any work.
+
+## Where the build stands
+
+- Branch: `venture-library`. `main` keeps the old restaurant site; do not merge into it until Wil asks.
+- Current checkpoint: **1. Foundation** (not started).
+- Completed checkpoints: none.
+
+When a checkpoint passes its "Done when" test, tick it in `build-scope.md`, update the two lines above, and stop for Wil to review the preview link before starting the next one.
+
+## How to work
+
+1. Work one checkpoint per session, in order. Do not build anything listed under "Later" in the brief.
+2. Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`, as AGENTS.md requires.
+3. Run `npm run lint` and `npm run build` before every commit. Do not push a build that fails.
+4. Commit in small steps with plain messages that say what changed for the user.
+5. When a screen is described by a reference site in the brief's Pages table, follow that site's structure rather than inventing a layout.
+
+## Rules that never bend
+
+- The old restaurant tables stay untouched. New migrations add tables; they never alter or drop old ones.
+- Verified badges and typed interest are separate and never merged into one score. Enforce this in the schema and row-level security, not only in the interface.
+- No checkpoint can be confirmed by the project owner alone.
+- At runtime the AI writes content into fields and never writes code or layout. A fixed set of components renders everything.
+- The AI never invents a fact. Profile drafts carry a source for every claim, and the project interview may not add a number or a name the owner did not give. Every AI addition stays marked until a person approves it.
+- Text is stored once, in its author's language. Translations go in the `translations` table, and an owner's correction is never overwritten.
+- No secrets in the repository. Keys come from environment variables; `.env.example` lists names only.
+- Design: clean, never small. Respect the type floor (body 17 px, card pitch line 24 px, headlines 48 to 72 px). No tracked-out capitals, tiny gray labels or hairline-rule minimalism. The four lane colors are the only saturated colors.
+
+## Archive
+
+The restaurant-platform brief is `docs/archive/restaurant-build-scope.md`. It explains why the old code is shaped the way it is; it does not describe what to build now.
