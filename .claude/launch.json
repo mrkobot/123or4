@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "studio-stockroom",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /private/tmp/claude-501/-Users-wil-Documents-Claude-123or4/19a64704-7a2b-4541-b59e-e44b06575030/scratchpad/Studio_Stockroom_Classroom && exec .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true"],
+      "port": 8501
     }
   ]
 }

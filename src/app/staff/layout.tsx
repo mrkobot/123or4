@@ -17,32 +17,45 @@ export default async function StaffLayout({
 }: {
   children: React.ReactNode;
 }) {
-  await requireStaff();
+  const { user } = await requireStaff();
 
   return (
     <div className="flex min-h-screen flex-col items-center">
-      <header className="flex w-full max-w-6xl items-center justify-between px-8 py-6">
-        <div className="flex items-baseline gap-2">
-          <Link href="/staff" className="text-xl font-extrabold text-foreground">
-            123or4 staff
-          </Link>
+      <div className="sticky top-0 z-20 w-full">
+        <div className="w-full bg-foreground text-white">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-8 py-2">
+            <span className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden />
+              Staff portal
+            </span>
+            <div className="flex items-center gap-4 text-xs font-medium text-white/70">
+              {user.email && <span>{user.email}</span>}
+              <Link href="/" className="font-bold text-white hover:text-white/80">
+                Back to site
+              </Link>
+            </div>
+          </div>
         </div>
-        <Link href="/" className="text-sm font-bold text-text-secondary hover:text-foreground">
-          Back to site
-        </Link>
-      </header>
-      <nav className="flex w-full max-w-6xl gap-2 px-8 pb-4">
-        {NAV.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="rounded-full bg-surface px-4 py-2 text-sm font-bold text-foreground shadow-[var(--shadow-card)] hover:bg-surface-muted"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-      <main className="w-full max-w-6xl px-8 pb-16">{children}</main>
+        <header className="w-full bg-page-tint">
+          <div className="mx-auto flex w-full max-w-6xl items-center px-8 py-6">
+            <Link href="/staff" className="text-xl font-extrabold text-foreground">
+              123or4 staff
+            </Link>
+          </div>
+          <nav className="mx-auto flex w-full max-w-6xl gap-2 px-8 pb-4">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-full bg-surface px-4 py-2 text-sm font-bold text-foreground shadow-[var(--shadow-card)] hover:bg-surface-muted"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </header>
+      </div>
+      <main className="w-full max-w-6xl px-8 pb-16 pt-6">{children}</main>
     </div>
   );
 }
