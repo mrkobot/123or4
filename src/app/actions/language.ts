@@ -1,8 +1,10 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { LOCALE_COOKIE, isLocale } from "@/i18n/config";
 
-export async function setLanguage(lang: "en" | "zh") {
+export async function setLanguage(locale: string) {
+  if (!isLocale(locale)) return;
   const store = await cookies();
-  store.set("lang", lang, { path: "/", maxAge: 60 * 60 * 24 * 365 });
+  store.set(LOCALE_COOKIE, locale, { path: "/", maxAge: 60 * 60 * 24 * 365 });
 }

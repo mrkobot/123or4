@@ -7,7 +7,7 @@
 ## Where the build stands
 
 - Branch: `venture-library`. `main` keeps the old restaurant site; do not merge into it until Wil asks.
-- Current checkpoint: **1. Foundation** (not started).
+- Current checkpoint: **1. Foundation** (in progress: code built; waiting on the Supabase project being restored, the migration applying, the school list for the seed, the repository going private and the Vercel preview link).
 - Completed checkpoints: none.
 
 When a checkpoint passes its "Done when" test, tick it in `build-scope.md`, update the two lines above, and stop for Wil to review the preview link before starting the next one.

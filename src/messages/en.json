@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "description": "A venture library where proven Executive MBAs, PhDs, ground holders and investors find each other through projects."
+  },
+  "header": {
+    "language": "Language"
+  },
+  "home": {
+    "question": "Does this venture need a 1, a 2, a 3 or a 4?",
+    "intro": "123or4 is a venture library for proven people. Executive MBAs, PhDs, holders of ground and investors find each other through projects, not profiles.",
+    "lanesTitle": "The four numbers",
+    "emptyTitle": "The library is being built",
+    "emptyBody": "Projects will appear here as members post them."
+  },
+  "lanes": {
+    "executive": { "name": "Executive", "who": "Executive MBA students and graduates with a record of rising leadership" },
+    "phd": { "name": "PhD", "who": "Doctoral candidates, postdocs and faculty from approved colleges" },
+    "ground": { "name": "Ground", "who": "Access to a factory, lab, hospital or regulatory path" },
+    "capital": { "name": "Capital", "who": "Verified investors" }
+  }
+}

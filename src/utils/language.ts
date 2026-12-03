@@ -1,15 +1,19 @@
 import { cookies } from "next/headers";
+import { LOCALE_COOKIE, localeFromCookie, type Locale } from "@/i18n/config";
 
-// The persistent language toggle fully switches the site's display
-// language (locked 2026-08-07) — see the bilingual UI rule in project
-// memory for the earlier "always show both" behavior this replaced.
-export async function getLanguage(): Promise<"en" | "zh"> {
+// The reader's chosen language, from the header menu (and, from
+// checkpoint 3, the member's reading-language setting).
+export async function getLocale(): Promise<Locale> {
   const store = await cookies();
-  return store.get("lang")?.value === "zh" ? "zh" : "en";
+  return localeFromCookie(store.get(LOCALE_COOKIE)?.value);
 }
 
-// For raw strings outside <Bi> (placeholders, attributes) in server
-// components that already have `lang` from getLanguage().
+// Two-way language for screens kept from the old site (sign-in, photo
+// dropzone) until they are rebuilt on message files.
+export async function getLanguage(): Promise<"en" | "zh"> {
+  return (await getLocale()).startsWith("zh") ? "zh" : "en";
+}
+
 export function pick(lang: "en" | "zh", en: string, zh: string) {
   return lang === "zh" ? zh : en;
 }
