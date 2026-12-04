@@ -83,8 +83,8 @@ The project site rendered from the record, unlocked at Working, is a later page.
 **Front page.** The front page holds three elements above the invitation form. Set the copy word for word; do not rewrite it or add to it.
 
 - **Wordmark.** 123or4.com sits top left. On load, the 1 enters from the left, the 2 drops in from the top, the 3 rises from the bottom and the 4 slides in from the right. "or" and ".com" are static. It runs on load and again whenever the reader scrolls back to the top. Simple and elegant is the bar. With reduced motion set, the wordmark appears in place.
-- **Headline.** Where proven people find ventures, experts, funding, one another. The last word is a reel that rolls upward on a set rhythm: 1.8 seconds on each word, 4 seconds on one another, then back to ventures. It never stops; a pause control sits beneath it, and with reduced motion set it rests on one another.
-- **Gate line.** Invitation only: Executive MBA students and alumni, and PhDs. Set at full weight directly under the headline, on one line on desktop.
+- **Headline.** Where proven people find ventures, experts, funding, one another. Set on two lines, breaking after "people". The last word is a reel that rolls upward on a set rhythm: 1.8 seconds on each word, then one another, where a period appears after a beat to close the loop; after another beat the reel returns to ventures, without the period. It never stops; a pause control sits beneath it, and with reduced motion set it rests on one another.
+- **Gate line.** Executive MBA students and alumni, PhDs, and those with terminal degrees in their field. Set at full weight directly under the headline, on one line on desktop. Beneath it, "By invitation only." sits in white on a solid black block.
 
 Below them sits the request-an-invitation form. No explanatory paragraph, no lane descriptions and no product summary appear on the page.
 
