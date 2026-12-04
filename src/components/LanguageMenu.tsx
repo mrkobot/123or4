@@ -25,7 +25,7 @@ export function LanguageMenu({ current, label }: { current: Locale; label: strin
             router.refresh();
           });
         }}
-        className="cursor-pointer rounded-full bg-surface px-5 py-2.5 text-body font-medium text-foreground shadow-[var(--shadow-card)] outline-offset-2 disabled:opacity-60"
+        className="cursor-pointer appearance-none rounded-lg bg-transparent py-2 pr-1 pl-3 text-right text-body font-medium text-foreground hover:bg-surface-muted disabled:opacity-60"
       >
         {LOCALES.map((l) => (
           <option key={l.tag} value={l.tag} lang={l.tag}>
@@ -33,6 +33,9 @@ export function LanguageMenu({ current, label }: { current: Locale; label: strin
           </option>
         ))}
       </select>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className="-ml-2 text-foreground">
+        <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </label>
   );
 }

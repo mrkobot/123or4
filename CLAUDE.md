@@ -31,6 +31,16 @@ When a checkpoint passes its "Done when" test, tick it in `build-scope.md`, upda
 - No secrets in the repository. Keys come from environment variables; `.env.example` lists names only.
 - Design: clean, never small. Respect the type floor (body 17 px, card pitch line 24 px, headlines 48 to 72 px). No tracked-out capitals, tiny gray labels or hairline-rule minimalism. The four lane colors are the only saturated colors.
 
+## The presentable baseline
+
+Nothing is shown to Wil or committed as a screen unless it would sit comfortably beside the references: South Park Commons, Mobbin, MUBI, Letterboxd, Linear, Stripe. Where the brief does not specify a detail, reach for that end of the spectrum, never the default, the template or the first idea. If a choice would look at home in a hackathon demo, a school project or a UI kit, it is wrong.
+
+- **Color is an accent, never a fill.** Neutrals carry every page. Lane colors appear only where they mean something: a badge slot, a needs marker, a small indicator. Never as a card background, a large block or the four colors set side by side as tiles. Lane colors are muted and deep (brick, ochre, forest, violet), not primary.
+- **Hierarchy comes from type and space.** One family. Display sizes are set tight (tracking around -0.02 to -0.035em, weight 600), body text is set loose, and line length stays near 60 to 70 characters. Separate sections with generous space, not boxes, borders or shadows.
+- **Restraint in surfaces.** No bubbly rounded cards with drop shadows by default, no gray boxes around empty states, no pills where plain text will do. A surface earns its edge by holding something.
+- **Real content or none.** No placeholder marketing copy, no emoji, no clip art, no stock imagery. If the words are not decided, show less.
+- **Check before showing.** Screenshot every changed screen at desktop and phone width and compare it against a reference before calling it done.
+
 ## Archive
 
 The restaurant-platform brief is `docs/archive/restaurant-build-scope.md`. It explains why the old code is shaped the way it is; it does not describe what to build now.
