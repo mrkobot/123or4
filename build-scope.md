@@ -20,10 +20,10 @@ The four numbers are both the lanes a project can need and the badges a member c
 | --- | --- | --- | --- |
 | 1 | Executive | Executive MBA students and graduates with a record of rising leadership | Invitation from a member of the same program; degree records later |
 | 2 | PhD | Doctoral candidates, postdocs and faculty from approved colleges | Invitation from a sponsor in that college |
-| 3 | Ground | Members with access to a factory, lab, hospital or regulatory path; drawn from EMBA peers for now | Manual review at launch |
-| 4 | Capital | Verified investors; drawn from EMBA peers for now | Manual review at launch |
+| 3 | Ground | Members with access to a factory, lab, hospital or regulatory path | Manual review at launch |
+| 4 | Capital | Verified investors | Manual review at launch |
 
-**The gate.** Proven is the gate word. Admission takes a university email and an invitation code from a member. Each code carries its sponsor's school or college, is single-use and expires. Wil reviews the first hundred admissions by hand.
+**The gate.** Proven is the gate word. Admission takes a university email and an invitation code from a member. Each code carries its sponsor's school or college, is single-use and expires. You review the first hundred admissions by hand.
 
 **Badges are earned, never requested.** Each profile shows a square with four slots. A verified badge fills its slot in its lane color, and a member can hold several.
 
@@ -67,40 +67,45 @@ Every beta screen inherits its structure from a site that already solved it, so 
 
 | Screen | What it holds | Inherits from |
 | --- | --- | --- |
-| Front page | Who the network is for, the four lanes, founding schools, request an invitation | South Park Commons |
+| Front page | Animated wordmark, headline, gate line, request an invitation (set word for word under Front page) | South Park Commons |
 | Sign-up | University email magic link, invitation code, consent | South Park Commons |
-| Onboarding | Supply one anchor, review the AI-drafted profile, claim badges as pending | Mobbin onboarding patterns |
+| Onboarding | Paste one anchor link, review the AI-drafted profile, claim badges as pending | Mobbin onboarding patterns |
 | Home | Category bar, featured project, rows of cards | Kickstarter bar, MUBI home |
 | Project page | Pitch, trailer, credits, episodes, typed interest, artifacts | Kickstarter tabs, MUBI layout, Wellfound fields |
 | The move into depth | Checkpoints passed, cast, uncast roles, suggested cast | Original to 123or4 |
 | Project interview | Chat that drafts the project's fields and pushes back on weak claims | Original to 123or4 |
 | Member page | Badge square, approved profile, filmography | Letterboxd profile |
 | Matches | Suggested projects or people, each with a one-line reason; accept or decline | Letterboxd activity, streaming recommendation rows |
-| Admin | Invitation review, badge verification, sponsors by school, moderation | Old 123or4 staff portal |
+| Admin | Invitation review, badge verification, sponsors by school, moderation | Old 123or4 admin portal |
 
 The project site rendered from the record, unlocked at Working, is a later page. The beta reserves the route for it.
 
+**Front page.** The front page holds three elements above the invitation form. Set the copy word for word; do not rewrite it or add to it.
+
+- **Wordmark.** 123or4.com sits top left. On load, the 1 enters from the left, the 2 drops in from the top, the 3 rises from the bottom and the 4 slides in from the right. "or" and ".com" are static. It runs once. Simple and elegant is the bar. With reduced motion set, the wordmark appears in place.
+- **Headline.** Where proven thinkers and executives meet.
+- **Gate line.** Invitation only: Executive MBA students and alumni, and PhDs.
+
+Below them sits the request-an-invitation form. No explanatory paragraph, no lane descriptions and no product summary appear on the page.
+
 ## Data model
 
-All tables live in Supabase, in the existing project, beside the old restaurant tables, which stay untouched. Text is stored once, in the language its author wrote it in, and translations live in their own table so any number of languages can be added without changing the schema.
+All tables live in Supabase. Text is stored once, in the language its author wrote it in, and translations live in their own table so any number of languages can be added without changing the schema.
 
 | Table | Key fields | Notes |
 | --- | --- | --- |
 | schools | name, type (EMBA program or ASU college), allowed email domains | Approved list only |
 | sponsors | member, school, invitations remaining | Root sponsors issue the first codes |
-| profiles (existing, extended) | name, school, profile text, source language, anchor link, reading language, consent record, founding member flag, role | Profile is AI-drafted and member-approved |
-| badges | member, lane (1 to 4), status (pending, verified, declined), verified by, verified on, evidence note | Earned, never self-granted |
+| members | name, school, profile text, source language, reading language, anchor link, consent record, founding member flag | Profile is AI-drafted and member-approved |
+| badges | member, lane (1 to 4), status (pending, verified), verified by, verified on | Earned, never self-granted |
 | invitations | code, sender, school, used by, expires on | Single-use; the sender link is permanent |
-| categories | name, slug, visible threshold | A category shows only at six or more projects |
-| projects | owner, kind (project or offer), category, pitch line, trailer, needs (any of 1 to 4), fields from the interview, AI-added terms flagged, source language, IP-sensitive flag | Text translated on first view |
-| roles | project, lane, title, description, status (open, cast), member | Open roles are the uncast credits |
+| projects | owner, kind (project or offer), category, pitch line, trailer, needs (any of 1 to 4), fields from the interview, AI-added terms flagged | Text translated on first view |
+| roles | project, lane, title, status (open, cast), member | Open roles are the uncast credits |
 | interest | project, member, type (join, fund, ground, follow), created on | Typed interest feeds Signal and matching |
 | checkpoints | project, checkpoint (Signal, Cast, Working, Proof), reached on, confirmed by, evidence link | Never confirmed by the owner alone |
 | episodes | project, type (Progress, Challenge, Pivot, Ask), body, opened role | A Challenge can open a role |
-| matches | project or offer, member, reason, status (suggested, accepted, declined) | Every suggestion carries a one-line reason |
+| matches | project, member, reason, status (suggested, accepted, declined) | Every suggestion carries a one-line reason |
 | artifacts | project, kind (prototype, deck, video, paper, patent), link or file | Attachable at any stage |
-| translations | record type, record id, field, language, text, source version, corrected by owner | Redone only when the source changes; owner corrections never overwritten |
-| audit_log | actor, action, target, created on | Every admin action |
 
 **Languages.** Every member chooses a reading language in their settings, and visitors can choose one from the header. A `translations` table holds one row per record, field and language, with the source text's version, so a translation is redone only when the original changes. Translations are produced the first time someone reading that language opens the record, then cached. Owners can correct the translation of their own pitch line in any language, and a corrected version is never overwritten by the machine. Interface text lives in message files, one per language, so adding a language means adding a file.
 
@@ -108,7 +113,7 @@ All tables live in Supabase, in the existing project, beside the old restaurant 
 
 One model service handles four jobs. In every job the AI suggests and structures, the member approves, and the AI never invents a fact.
 
-- **Profile drafting.** From one anchor the member supplies, the model drafts a professional profile with a source beside each claim and suggests which lanes the record supports. The member edits and publishes. The site does not scrape LinkedIn; members upload their LinkedIn profile as a PDF or enter an ORCID ID.
+- **Profile drafting.** From one anchor link the member supplies, the model drafts a professional profile with a source beside each claim and suggests which lanes the record supports. The member edits and publishes. The site does not scrape LinkedIn; members paste or connect their own profile.
 - **Project interview and translation.** A chat interviews the owner the way a serious partner would: the problem, who pays, what is proven, what is needed. It drafts the project's fields, adds industry terms where the owner left them out, proposes a pitch line when the idea resists the convention, and pushes back on weak claims. Every AI-added term or sentence is marked until the owner approves it.
 - **Matching.** Embeddings plus rules connect open roles and offers with members. Typed interest, badges and lane fit carry the weight. Each suggestion comes with a one-line reason, delivered on the site and in a weekly digest.
 - **Translation into each member's chosen language,** labeled as machine-translated.
@@ -126,18 +131,18 @@ The look is clean in the manner of South Park Commons and Mobbin. Color and type
 | Latin type | Geist Sans, loaded through Next.js | Free, made by Vercel, fits the stack |
 | Other scripts | The Noto Sans family, loaded only for the languages a reader selects | Covers Chinese, Korean, Japanese, Arabic and most other scripts, matched to the Latin weights |
 | Type floor | Body 17 px, card pitch line 24 px, page headlines 48 to 72 px | No tracked-out capitals, no tiny gray labels |
-| Lane colors | 1 Executive red, 2 PhD yellow, 3 Ground green, 4 Capital violet | The only saturated colors on the site. Green and violet are proposals |
+| Lane colors | 1 Executive red, 2 PhD yellow, 3 Ground green, 4 Capital violet | The only saturated colors on the site. Red and yellow follow your first badge sketch; green and violet are proposals |
 | Badge square | Four slots in a 2 by 2 grid, outlined when pending, filled when verified | Same size and position on every profile and credit |
 | Cards | Poster proportion, 2 by 3, typographic key art from the pitch line | Uniform size in every row |
 | Rows | Five to six cards visible, the next cut in half at the edge, two or three rows per screen | One idea per row |
 | Motion | Card lift with trailer reveal; continuous travel into depth; badge fill; a distinct response per interest type; a slow pulse on uncast roles only | Motion is reserved for moments that mean something |
 | Depth marker | A vertical marker on the screen's edge showing the checkpoints passed | Borrowed from Time Machine's timeline |
 | Imagery | No stock photography. Members' own artifacts, prototypes and lab images only | Generated key art until a project supplies its own |
-| Language menu | Every supported language, chosen by each member and remembered | Replaces the old two-way toggle; the launch list grows by adding message files |
+| Language toggle | A language menu with every supported language, chosen by each member and remembered | Replaces the old two-way toggle; the launch list grows by adding message files |
 
 ## Services, keys and domain
 
-Every service below is either already in Wil's accounts from the old build or free to start. Wil holds every key; the code reads them from environment variables and never stores them.
+Every service below is either already in your accounts from the old build or free to start. You hold every key; the code reads them from environment variables and never stores them.
 
 | Service | What it does here | Status |
 | --- | --- | --- |
@@ -145,7 +150,7 @@ Every service below is either already in Wil's accounts from the old build or fr
 | Vercel | Hosting, preview links for every push, nightly scheduled jobs, the domain | Existing |
 | Supabase | Database, magic-link sign-in, row-level security, file storage for photos and artifacts, pgvector for matching | Existing project; new tables added beside the old ones |
 | Anthropic API | Translation (Claude Haiku, as now), profile drafting, the project interview and match reasons | Existing key |
-| Voyage AI | Multilingual embeddings for matching; Anthropic does not offer its own embeddings and recommends Voyage | New account, free tier to start. Open decision |
+| Voyage AI | Embeddings for matching; Anthropic does not offer its own embeddings and recommends Voyage | New account, free tier to start. Open decision |
 | Resend | Sending magic links and the weekly digest; Supabase's built-in email is rate-limited and meant for testing | New account, free tier to start |
 | ORCID public API | Reading a scholar's public record from their ORCID ID | Free, no key needed |
 | OpenCC (opencc-js) | Converting between Traditional and Simplified Chinese without an AI call | Free library |
@@ -164,7 +169,7 @@ Every service below is either already in Wil's accounts from the old build or fr
 2. Vercel shows the DNS records it needs. Paste them into Namecheap under Advanced DNS, replacing whatever the old site uses.
 3. In Resend, add the domain and paste its verification records into Namecheap as well, so magic links and digests arrive from 123or4.com and stay out of spam folders.
 4. In Supabase, set the site URL to `https://123or4.com` and add it, with the Vercel preview pattern, to the allowed redirect addresses for sign-in.
-5. Send an invitation on the live domain and sign in end to end.
+5. Send yourself an invitation on the live domain and sign in end to end.
 
 Steps 3 and 4 can be done at checkpoint 2 on a subdomain such as `beta.123or4.com`, so sign-in works on the preview long before launch.
 
@@ -190,65 +195,75 @@ The beta ships everything a member needs to get in, post, signal and be matched.
 
 ## Migrating 123or4
 
-The plumbing carries over and everything a visitor sees is new. The old build is this repository as it stood on `main` on August 8, 2026: a Next.js 16 app on React 19 and Tailwind 4, with Supabase for data and authentication and Claude Haiku for translation. Content does not migrate: restaurant reviews and classifieds have no place in a venture library, and community accounts cannot move into a gated network without fresh consent.
+The plumbing carries over and everything a visitor sees is new. The old build lives in the GitHub repository [mrkobot/123or4](https://github.com/mrkobot/123or4), last updated August 8, 2026: a Next.js 16 app on React 19 and Tailwind 4, with Supabase for data and authentication and Claude Haiku for translation. Content does not migrate: restaurant reviews and classifieds have no place in a venture library, and community accounts cannot move into a gated network without fresh consent. The repository is public, so make it private before new work lands in it.
 
 | Part of the old build | Where it lives | Decision |
 | --- | --- | --- |
 | Supabase clients for browser, server and admin, plus session middleware | src/utils/supabase, src/middleware.ts | Keep as is |
-| Language layer: provider, toggle, every UI string in both languages | src/components/LanguageProvider.tsx, LanguageToggle.tsx, src/utils/language.ts | Keep the provider; replace the two-column storage with the translations table and message files |
+| Bilingual layer: language provider, toggle, every UI string in both languages | src/components/LanguageProvider.tsx, LanguageToggle.tsx, src/utils/language.ts | Keep the provider; replace the two-column storage with the translations table and message files |
 | Machine translation through Claude Haiku, with a preview route | src/utils/translate.ts, src/app/api/translate-preview | Keep; extend into the project interview and the translation layer |
 | Email-domain trigger that assigns a role at sign-up (now: whatiflove.org becomes staff) | supabase/migrations, staff_domain_autopromote | Keep, re-purposed as the school-domain check for the gate |
 | Role check that guards staff pages, backed by row-level security | src/utils/staff.ts | Keep; staff becomes admin for invitations and badge verification |
 | Staff portal: work queue, verify and archive, flag moderation, editor management, CSV import | src/app/staff | Keep the shell and moderation; rebuild the queues for invitations and badges |
 | Editor score kept separate from community score | src/utils/ratings.ts, ScoreBadges.tsx | Keep the principle; rebuild as verified badges kept separate from typed interest |
 | Photo dropzone and carousel | PhotoDropzone.tsx, PhotoCarousel.tsx | Keep for artifacts and key art |
-| Authentication: Google sign-in and email with password | src/app/login, GoogleSignInButton.tsx | Replace with magic links tied to invitation codes |
+| Authentication: Google sign-in and email with password | src/app/login, GoogleSignInButton.tsx | Replace password sign-in with magic links tied to invitation codes |
 | Rating widget and voting animation | RatingWidget.tsx | Retire; the numbers survive as lanes, not grades |
 | Coral, Airbnb-style card design | globals.css, ListingsBrowser.tsx | Retire |
-| Tables for cities, restaurants, reviews, listings, ratings, editors and client requests | supabase/migrations | Leave in place, untouched; the new code never reads them |
+| Tables for cities, restaurants, reviews, listings, ratings, editors and client requests | supabase/migrations | Retire; replaced by the new data model |
 | Restaurant reviews and community accounts | Live Supabase project | Archive; do not import |
 | Stripe keys in the environment template | .env.example | Leave unused until a paid tier exists |
 
-**Migration approach**
+**Migration steps**
 
-1. Work on the `venture-library` branch; `main` keeps the old site.
-2. Add the new tables to the existing Supabase project with new migrations. Never alter or drop an old table.
-3. Migrations apply through the Supabase GitHub integration, or by running `supabase db push` from the project folder.
-4. Every push to the branch deploys a Vercel preview with the existing environment variables.
-5. Point the domain at the new deployment after checkpoint 10.
+1. Export the old database and store the archive.
+2. Add the new tables to the existing Supabase project beside the old ones, never altering or dropping an old table.
+3. Build on the venture-library branch of the existing repository, where the modules marked Keep already live.
+4. Build the new tables from the data model above.
+5. Deploy to a preview address on Vercel, then point the domain at it when the beta is ready.
 
 ## Build checkpoints
 
-The beta is built through ten checkpoints in order, about two weeks in all. Each one ends with something Wil can click through on the preview link, and the next does not start until it passes.
+The beta is built through ten checkpoints in order, about two weeks in all. Each one ends with something you can click through on the preview link, and the next does not start until it passes.
 
-- [ ] **1. Foundation.** Repository private, the branch, the new tables migrated next to the old ones, and the app running on a preview link.
+- [ ] **1. Foundation.** Repository private, a new branch, the new tables migrated next to the old ones, and the app running on a preview link.
+  Done when the preview loads and the old restaurant data is untouched.
 - [ ] **2. The gate.** Magic-link sign-in, the school-email check adapted from the old domain rule, invitation codes and consent.
-- [ ] **3. Profiles.** One anchor, an AI-drafted profile with sources, member approval and the badge square with pending badges.
+  Done when an invited test member gets in and an uninvited one cannot.
+- [ ] **3. Profiles.** One anchor link, an AI-drafted profile with sources, member approval and the badge square with pending badges.
+  Done when a member publishes a profile they approved.
 - [ ] **4. Admin.** Invitation review, badge verification, sponsors by school and moderation, built on the old staff portal.
-- [ ] **5. Projects and offers.** Posting with category, pitch line, trailer, needs and open roles; offers from Ground and Capital holders.
+  Done when you verify a badge and its slot fills.
+- [ ] **5. Projects and offers.** Posting with category, pitch line, trailer, needs and open roles. Executives and PhDs post projects; Ground and Capital, drawn from EMBA peers for now, post offers.
+  Done when a member posts a project with two open roles and another posts an offer.
 - [ ] **6. Project interview.** The chat that drafts a project's fields, adds industry terms, proposes a pitch line and pushes back on weak claims, with every AI addition marked.
+  Done when a rough idea becomes a complete card and every AI addition is visible.
 - [ ] **7. The library.** Category bar, featured project, rows, cards and typed interest.
+  Done when ten seeded projects fill the rows and typed interest is recorded.
 - [ ] **8. Project page.** Credits with uncast roles, checkpoints with their confirmation rules, the four kinds of episodes and member filmographies.
+  Done when a seeded project reaches Signal and Cast through real actions, not database edits.
 - [ ] **9. Matching.** Suggestions with one-line reasons, accept and decline, and the weekly digest.
-- [ ] **10. The experience.** The move into depth layered over the working pages, the interaction details, the language pass and the front page.
+  Done when a seeded member receives a correct suggestion and understands why from its reason.
+- [ ] **10. The experience.** The move into depth layered over the working pages, the interaction details, the bilingual pass and the front page.
+  Done when a new member goes from invitation to first match without help, in English and in Chinese.
 
-The move into depth is the riskiest piece, so it comes last, over pages that already work. If it slips, the beta still functions.
+The move into depth is the riskiest piece, so it comes last, over pages that already work. If it slips, the beta still functions. Pointing the domain at the new site follows checkpoint 10.
 
 ### Checkpoint 1: Foundation
 
 **Builds**
 
 - Make the repository private, through the GitHub API if access allows, otherwise by hand.
-- Move the restaurant pages (listings, posting, Best Eats) into an archive folder outside the build.
-- One new migration that adds the venture tables next to the old ones: schools, sponsors, badges, invitations, categories, projects, roles, interest, checkpoints, episodes, matches, artifacts, translations and an audit log. The existing `profiles` table is extended with member fields rather than replaced, so the sign-up trigger keeps working.
+- Create the branch `venture-library` and move the restaurant pages (listings, posting, Best Eats) into an archive folder outside the build.
+- One new migration that adds the venture tables next to the old ones: schools, sponsors, badges, invitations, categories, projects, roles, interest, checkpoints, episodes, matches, artifacts, translations and an audit log. The existing `profiles` table is extended with member fields (school, profile text, anchor link, consent, founding flag) rather than replaced, so the sign-up trigger keeps working.
 - Enumerated types for lane, badge status, project kind, interest type, checkpoint and episode type.
 - Row-level security on every new table: members read published profiles and member-visible projects; owners write their own projects; admins write everything.
 - A seed of the approved schools and colleges with their email domains.
 - The new house style as design tokens: neutral palette, the four lane colors, and a type scale with a minimum size so headlines and cards never shrink into the template look.
 
-**Reuses:** the Supabase clients and session middleware, the language provider, and the translation utility.
+**Reuses:** the Supabase clients and session middleware, the language provider and toggle, and the translation utility.
 
-**Wil does:** connect the Supabase project to the GitHub repository once, and confirm Vercel is connected so the branch gets a preview link.
+**You do:** connect the Supabase project to the GitHub repository once, and confirm Vercel is connected so the branch gets a preview link.
 
 **Done when** the preview link builds, the migration has applied, every old table keeps its row count, and an empty home page renders in every language on the launch list.
 
@@ -292,7 +307,7 @@ The move into depth is the riskiest piece, so it comes last, over pages that alr
 
 **Reuses:** the staff layout, the flag moderation pattern and the work-queue screens.
 
-**Done when** Wil approves a pending member and they gain access, verifies a Ground badge and sees its slot fill on the profile with his name recorded, and declines one and the member is told.
+**Done when** you approve a pending member and they gain access, verify a Ground badge and see its slot fill on the profile with your name recorded, and decline one and the member is told.
 
 ### Checkpoint 5: Projects and offers
 
@@ -371,7 +386,7 @@ The move into depth is the riskiest piece, so it comes last, over pages that alr
 - The move into depth: a continuous transition from card to project to credits to uncast roles, with a depth marker on the side of the screen like Time Machine's timeline, so members always know how far in they are.
 - The interaction details: the badge filling, the distinct response for each kind of interest, and the poster lift.
 - The language pass over every screen: the language menu, message files for every language on the launch list, Traditional and Simplified Chinese as separate choices, and right-to-left layouts if Arabic or Hebrew is on the list.
-- The front page in the manner of South Park Commons: who the network is for, the four lanes, the founding schools and a request-an-invitation form that feeds the admin queue.
+- The front page in the manner of South Park Commons: the animated wordmark, the headline, the gate line and a request-an-invitation form that feeds the admin queue, exactly as set under Front page in Pages.
 - Mobile layouts and keyboard access.
 
 **Reuses:** the language provider, rebuilt around a language menu.
@@ -382,15 +397,15 @@ The move into depth is the riskiest piece, so it comes last, over pages that alr
 
 ## Open decisions
 
-- [x] Ground and Capital come from EMBA peers for now; outside investors and ground holders are admitted later.
-- [x] Build in the existing repository on the `venture-library` branch.
-- [ ] Signal threshold: how many typed responses, from whom, and whether it varies by sector. Default until decided: three join or fund responses from verified members other than the owner.
+- [ ] Ground and Capital come from EMBA peers for now; outside investors and ground holders are admitted later.
+- [ ] Signal threshold: how many typed responses, from whom, and whether it varies by sector.
 - [ ] Which ASU colleges open first. Barrett is an undergraduate honors college, so it contributes faculty or gives way to a college that trains PhDs.
 - [ ] The launch list of venture categories.
-- [ ] The launch list of languages, and whether right-to-left languages such as Arabic are on it.
 - [ ] What counts as graduating past Proof.
+- [ ] Whether to build in the existing repository on a new branch or start a fresh repository and copy the kept modules across.
 - [ ] Which email domain the Shanghai EMBA cohort uses, and whether the other founding programs give graduates lasting school addresses.
 - [ ] Whether the screen dims as members move into a project, or the whole site stays light.
 - [ ] Lane colors for 3 and 4: green and violet are proposals.
-- [ ] Voyage AI for embeddings, or another multilingual provider.
+- [ ] Voyage AI for embeddings, or another provider.
 - [ ] Whether the old restaurant site is still live on 123or4.com, and what visitors should see until the beta launches.
+- [ ] The launch list of languages, and whether right-to-left languages such as Arabic are on it.
